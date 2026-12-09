@@ -62,6 +62,9 @@ const previewCloseBtn = previewModal.querySelector(
   ".modal__close-btn_type_preview"
 );
 
+// Select all modals
+const modals = document.querySelectorAll(".modal");
+
 // Card template and card container
 const cardTemplate = document
   .querySelector("#card-template")
@@ -69,15 +72,37 @@ const cardTemplate = document
 
 const cardsList = document.querySelector(".cards__list");
 
+// Close the currently open modal when Escape is pressed
+function handleEscapeKey(evt) {
+  if (evt.key === "Escape") {
+    const openedModal = document.querySelector(".modal_is-opened");
+
+    if (openedModal) {
+      closeModal(openedModal);
+    }
+  }
+}
+
 // Reusable function to open modals
 function openModal(modal) {
   modal.classList.add("modal_is-opened");
+  document.addEventListener("keydown", handleEscapeKey);
 }
 
 // Reusable function to close modals
 function closeModal(modal) {
   modal.classList.remove("modal_is-opened");
+  document.removeEventListener("keydown", handleEscapeKey);
 }
+
+// Close modals when clicking on the overlay
+modals.forEach((modal) => {
+  modal.addEventListener("click", (evt) => {
+    if (evt.target.classList.contains("modal")) {
+      closeModal(modal);
+    }
+  });
+});
 
 // Create a card using the HTML template
 function getCardElement(data) {
@@ -141,8 +166,11 @@ function handleNewPostSubmit(evt) {
   const cardElement = getCardElement(inputValues);
   cardsList.prepend(cardElement);
 
-  // Reset the form and close the modal
+  // Reset the form fields and validation
   newPostForm.reset();
+  resetValidation(newPostForm, settings);
+
+  // Close the modal
   closeModal(newPostModal);
 }
 
@@ -150,6 +178,9 @@ function handleNewPostSubmit(evt) {
 editProfileBtn.addEventListener("click", () => {
   editProfileNameInput.value = profileNameEl.textContent.trim();
   editProfileDescription.value = profileDescriptionEl.textContent.trim();
+
+  // Clear previous errors and update the submit button
+  resetValidation(editProfileForm, settings);
 
   openModal(editProfileModal);
 });
