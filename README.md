@@ -51,4 +51,4 @@ Check out these videos, where I describe my project, development process,
 and some challenges I faced while building it.
 
 - [Previous Spots Project Pitch](https://www.loom.com/share/3e146efcf622462bb903c72d4b05b692?sid=2b538b78-7027-4f43-9eb4-a03747b4f040)
-- [Spots Stage 9: Form Validation and Modal UX](ADD_LINK_HERE)
+- [Spots Stage 9: Form Validation and Modal UX](https://www.loom.com/share/4880aa3702004bb1a491675567cc5349)
